@@ -48,7 +48,7 @@ jobs:
       - name: trivy config
         env:
           # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v(?<version>.+)$
-          TRIVY_VERSION: "0.76.0"
+          TRIVY_VERSION: "0.77.0"
         run: |
           curl -fsSLO "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
           curl -fsSL "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/trivy_${TRIVY_VERSION}_checksums.txt" | grep "Linux-64bit.tar.gz$" | sha256sum -c -
@@ -67,5 +67,5 @@ jobs:
       - name: zizmor
         env:
           # renovate: datasource=pypi depName=zizmor
-          ZIZMOR_VERSION: "1.31.1"
+          ZIZMOR_VERSION: "1.33.1"
         run: pipx run "zizmor==${ZIZMOR_VERSION}" --offline --min-severity medium .github/workflows

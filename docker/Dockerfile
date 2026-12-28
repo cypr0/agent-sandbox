@@ -16,7 +16,7 @@ FROM nousresearch/hermes-agent:${HERMES_VERSION} AS hermes
 RUN rm -rf /opt/hermes/uv-cache \
  && ln -sfn "$(cat /etc/hermes/agent-browser-executable-path)" /opt/hermes/agent-browser-chrome
 
-FROM debian:13-slim
+FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 ARG TARGETARCH
 ARG TZ=Europe/Berlin
@@ -60,7 +60,7 @@ RUN mkdir -p /etc/apt/keyrings \
 # ------------------------------------------------------------ Go
 ENV PATH=/usr/local/go/bin:${PATH}
 # renovate: datasource=golang-version depName=go
-ARG GO_VERSION=1.27.2
+ARG GO_VERSION=1.27.5
 RUN curl -fsSL "https://go.dev/dl/go${GO_VERSION}.linux-${TARGETARCH}.tar.gz" | tar -xz -C /usr/local \
  && go version
 
@@ -73,13 +73,13 @@ ENV UV_PYTHON_INSTALL_DIR=/opt/uv/python \
 
 # ------------------------------------------------------------ Kubernetes / GitOps / security (binaries)
 # renovate: datasource=github-releases depName=kubernetes/kubernetes extractVersion=^v(?<version>.+)$
-ARG KUBECTL_VERSION=1.37.1
+ARG KUBECTL_VERSION=1.38.0
 # renovate: datasource=github-releases depName=helm/helm extractVersion=^v(?<version>.+)$
-ARG HELM_VERSION=4.3.1
+ARG HELM_VERSION=4.3.3
 # renovate: datasource=github-releases depName=kubernetes-sigs/kustomize extractVersion=^kustomize/v(?<version>.+)$
 ARG KUSTOMIZE_VERSION=5.8.3
 # renovate: datasource=github-releases depName=fluxcd/flux2 extractVersion=^v(?<version>.+)$
-ARG FLUX_VERSION=2.9.6
+ARG FLUX_VERSION=2.10.2
 # renovate: datasource=github-releases depName=yannh/kubeconform extractVersion=^v(?<version>.+)$
 ARG KUBECONFORM_VERSION=0.8.0
 # renovate: datasource=github-releases depName=stackrox/kube-linter extractVersion=^v(?<version>.+)$
@@ -87,15 +87,15 @@ ARG KUBE_LINTER_VERSION=0.8.3
 # renovate: datasource=github-releases depName=getsops/sops extractVersion=^v(?<version>.+)$
 ARG SOPS_VERSION=3.13.3
 # renovate: datasource=github-releases depName=mikefarah/yq extractVersion=^v(?<version>.+)$
-ARG YQ_VERSION=4.54.1
+ARG YQ_VERSION=4.55.1
 # renovate: datasource=github-releases depName=jdx/mise extractVersion=^v(?<version>.+)$
-ARG MISE_VERSION=2026.10.13
+ARG MISE_VERSION=2026.12.18
 # renovate: datasource=github-releases depName=gitleaks/gitleaks extractVersion=^v(?<version>.+)$
 ARG GITLEAKS_VERSION=8.30.1
 # renovate: datasource=github-releases depName=aquasecurity/trivy extractVersion=^v(?<version>.+)$
-ARG TRIVY_VERSION=0.76.0
+ARG TRIVY_VERSION=0.77.0
 # renovate: datasource=github-releases depName=hadolint/hadolint extractVersion=^v(?<version>.+)$
-ARG HADOLINT_VERSION=2.15.1
+ARG HADOLINT_VERSION=2.17.0
 # renovate: datasource=github-releases depName=rhysd/actionlint extractVersion=^v(?<version>.+)$
 ARG ACTIONLINT_VERSION=1.7.12
 RUN set -eux; \
@@ -123,11 +123,11 @@ RUN set -eux; \
 
 # ------------------------------------------------------------ PowerShell + PSScriptAnalyzer + Pester
 # renovate: datasource=github-releases depName=PowerShell/PowerShell extractVersion=^v(?<version>.+)$
-ARG PWSH_VERSION=7.6.7
+ARG PWSH_VERSION=7.7.1
 # renovate: datasource=nuget depName=PSScriptAnalyzer registryUrl=https://www.powershellgallery.com/api/v2/
 ARG PSSCRIPTANALYZER_VERSION=1.25.0
 # renovate: datasource=nuget depName=Pester registryUrl=https://www.powershellgallery.com/api/v2/
-ARG PESTER_VERSION=6.2.0
+ARG PESTER_VERSION=6.3.0
 # The single-quoted pwsh command is PowerShell code ($_ is expanded by pwsh, not by the shell).
 # hadolint ignore=SC2016
 RUN set -eux; \
@@ -145,9 +145,9 @@ RUN set -eux; \
 
 # ------------------------------------------------------------ Python-based tools (one venv each via uv)
 # renovate: datasource=pypi depName=ansible-core
-ARG ANSIBLE_CORE_VERSION=2.21.5
+ARG ANSIBLE_CORE_VERSION=2.22.1
 # renovate: datasource=pypi depName=ansible-lint
-ARG ANSIBLE_LINT_VERSION=26.10.1
+ARG ANSIBLE_LINT_VERSION=26.11.1
 # renovate: datasource=pypi depName=yamllint
 ARG YAMLLINT_VERSION=1.38.0
 # renovate: datasource=pypi depName=semgrep
@@ -155,7 +155,7 @@ ARG SEMGREP_VERSION=1.181.0
 # renovate: datasource=pypi depName=flux-local
 ARG FLUX_LOCAL_VERSION=8.4.0
 # renovate: datasource=pypi depName=zizmor
-ARG ZIZMOR_VERSION=1.31.1
+ARG ZIZMOR_VERSION=1.33.1
 # renovate: datasource=pypi depName=pre-commit
 ARG PRE_COMMIT_VERSION=4.7.0
 RUN set -eux; \
@@ -198,7 +198,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 # ------------------------------------------------------------ GitLab CLI (glab)
 # renovate: datasource=gitlab-releases depName=gitlab-org/cli extractVersion=^v(?<version>.+)$
-ARG GLAB_VERSION=1.123.0
+ARG GLAB_VERSION=1.141.0
 RUN set -eux; \
     base="https://gitlab.com/api/v4/projects/gitlab-org%2Fcli/packages/generic/glab/${GLAB_VERSION}"; \
     f="glab_${GLAB_VERSION}_linux_${TARGETARCH}.tar.gz"; \
@@ -240,7 +240,7 @@ ENV HOME=/home/dev \
 # Pinned for reproducible builds; Renovate proposes new versions after a 7-day soak
 # (similar to the "stable" channel). Override with CLAUDE_CODE_VERSION=latest|stable in .env.
 # renovate: datasource=npm depName=@anthropic-ai/claude-code
-ARG CLAUDE_CODE_VERSION=2.1.292
+ARG CLAUDE_CODE_VERSION=2.1.354
 ARG CACHE_BUST_AGENTS=0
 RUN curl -fsSL https://claude.ai/install.sh | bash -s -- "${CLAUDE_CODE_VERSION}" \
  && /home/dev/.local/bin/claude --version
