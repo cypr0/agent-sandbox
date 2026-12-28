@@ -7,7 +7,7 @@
 # Each ARG sits right before the step that uses it, so an update only rebuilds from there.
 # (UV_VERSION and HERMES_VERSION are picked up by Renovate's Dockerfile manager via the FROM lines.)
 ARG UV_VERSION=0.13.1
-ARG HERMES_VERSION=v0.22.2
+ARG HERMES_VERSION=v0.23.6
 FROM ghcr.io/astral-sh/uv:${UV_VERSION} AS uv
 
 # Hermes Agent: take code + bundled runtime (Python 3.14, Node, Chromium) from the
