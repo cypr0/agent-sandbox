@@ -1,28 +1,17 @@
 # Security policy
 
-## Supported versions
+Please do not report vulnerabilities in public issues.
 
-This is a personal project that is shared as-is. Only the latest state of `main` receives fixes.
+Use [private vulnerability reporting](https://github.com/cypr0/agent-sandbox/security/advisories/new)
+instead. I aim to acknowledge a report within a week. This is a personal project, so there is no
+bounty and no service level. Only the current `main` branch is maintained.
 
-| Version | Supported |
-|---|---|
-| `main` | ✅ |
-| older commits | ❌ |
+The sandbox runs AI agents with access to code and tokens. These reports are the most welcome:
 
-## Reporting a vulnerability
-
-Please report vulnerabilities **privately** through GitHub's
-[private vulnerability reporting](https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities/privately-reporting-a-security-vulnerability)
-(the "Report a vulnerability" button in the repository's *Security* tab). Do not open a public issue
-for a vulnerability.
-
-Please include:
-- what is affected (file, script, configuration) and in which commit,
-- how to reproduce it,
-- the impact you expect (e.g. a `sandbox-guard` bypass, a secret leaking into a PR, a container escape path).
-
-You can expect an acknowledgement within a week. Fixes are published on `main`; the advisory is
-published once a fix is available.
+- a way out of the container, or access to host files outside the workspace folder
+- a bypass of `sandbox-guard` that causes damage it should have prevented
+- a secret or token that ends up in a commit, a pull request or a log
+- a gate or approval that can be skipped without anyone noticing
 
 ## Security model in short
 
@@ -39,12 +28,9 @@ of the [README](README.md) for details. In short:
 - Every tool version in the image is pinned (the Debian base image by digest) and updated through reviewed Renovate
   pull requests; new releases are only proposed after a minimum age of 3 days.
 
-## Scope
+## Out of scope
 
-In scope: the scripts in `bin/` and `scripts/`, the container definition in `docker/` and `compose.yaml`,
-and the policies, skills and agent roles in `config/`.
-
-Out of scope - please report upstream:
+Please report these upstream:
 - Claude Code (Anthropic), Hermes Agent (Nous Research), and the bundled tools (gh, glab, kubectl, Helm,
   Flux, trivy, gitleaks, semgrep, ...),
 - behaviour of the language models themselves (e.g. a model ignoring an instruction), unless a sandbox
